@@ -1,0 +1,23 @@
+name: Bug Report
+description: Report an issue with LoRA loading, NaN errors, or audio inference
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU & Environment
+      placeholder: e.g., Tesla T4 (Kaggle), RTX 3060 (Windows 11)
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error Logs
+      render: shell

@@ -1,0 +1,27 @@
+name: Build & Publish LoRA Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Package & Publish GitHub Release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package release assets
+        run: |
+          mkdir -p dist
+          zip -r "dist/acestep-1.5-sad-english-lora-${GITHUB_REF_NAME}.zip" lora_weights/final custom_dataset.json scripts/infer.py README.md MODEL_CARD.md
+          cp samples/sample_45s_sad_english_song.flac "dist/sample_45s_sad_english_song_${GITHUB_REF_NAME}.flac"
+          ls -lh dist/
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" dist/* --title "ACE-Step 1.5 Sad English LoRA (${GITHUB_REF_NAME})" --notes "Pre-trained LoRA adapter for ACE-Step 1.5 (acestep-v15-turbo) plus 45-second FLAC sample. Use Quantization=None, LoRA Scale=0.8-1.2, and dtype=float32 on Tesla T4."

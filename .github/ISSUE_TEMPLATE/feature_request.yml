@@ -1,0 +1,11 @@
+name: Feature or Prompt Improvement
+description: Suggest prompt presets, scripts, or training improvements
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Improvement
+    validations:
+      required: true

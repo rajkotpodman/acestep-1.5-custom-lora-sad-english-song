@@ -1,0 +1,10 @@
+torch>=2.4.0
+torchaudio>=2.4.0
+safetensors>=0.4.3
+peft>=0.12.0
+transformers>=4.45.0
+diffusers>=0.31.0
+accelerate>=0.34.0
+soundfile>=0.12.1
+librosa>=0.10.2
+pyyaml>=6.0.1

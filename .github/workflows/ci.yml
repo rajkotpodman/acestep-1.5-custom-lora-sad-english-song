@@ -1,0 +1,31 @@
+name: CI Repository & Artifact Validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    name: Validate Python, JSON, YAML & LoRA Safetensors
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install validators
+        run: python -m pip install --upgrade pip pyyaml safetensors
+      - name: Validate Python syntax
+        run: python -m py_compile run_final_song.py run_sad_test.py scripts/infer.py
+      - name: Validate JSON configs
+        run: |
+          python -m json.tool custom_dataset.json > /dev/null
+          python -m json.tool lora_weights/final/adapter_config.json > /dev/null
+      - name: Validate YAML files
+        run: |
+          python -c "import glob, yaml; [yaml.safe_load(open(f, encoding='utf-8')) for f in glob.glob('.github/**/*.yml', recursive=True)]; print('All YAML valid')"
+      - name: Verify LoRA safetensors
+        run: |
+          python -c "import os; from safetensors import safe_open; p='lora_weights/final/adapter_model.safetensors'; assert os.path.getsize(p) > 1048576; f=safe_open(p, framework='pt', device='cpu'); print('Verified tensors:', len(list(f.keys())))"
