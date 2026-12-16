@@ -1,0 +1,26 @@
+[
+  {
+    "audio_path": "/kaggle/input/datasets/rajkotpodman/my-music-clips/part_001.mp3",
+    "caption": "custom style song, melodic vocals, clean studio production",
+    "lyrics": "[Instrumental]",
+    "language": "en"
+  },
+  {
+    "audio_path": "/kaggle/input/datasets/rajkotpodman/my-music-clips/part_002.mp3",
+    "caption": "custom style song, melodic vocals, clean studio production",
+    "lyrics": "[Instrumental]",
+    "language": "en"
+  },
+  {
+    "audio_path": "/kaggle/input/datasets/rajkotpodman/my-music-clips/part_003.mp3",
+    "caption": "custom style song, melodic vocals, clean studio production",
+    "lyrics": "[Instrumental]",
+    "language": "en"
+  },
+  {
+    "audio_path": "/kaggle/input/datasets/rajkotpodman/my-music-clips/part_004.mp3",
+    "caption": "custom style song, melodic vocals, clean studio production",
+    "lyrics": "[Instrumental]",
+    "language": "en"
+  }
+]
